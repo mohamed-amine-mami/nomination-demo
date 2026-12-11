@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomination link demo</title>
+<meta name="claude:search" content="A music promo nomination tool. Fans fill in a short form with a friend's name, a personal message and a streaming link, and get a personal shareable page, previewed live inside a phone frame. The nomination page shows a record sliding out of its sleeve, the nominee's name in large type, the message, and a Listen now button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: polished release-campaign page, warm and personal
+   IDEA: a record sleeve handed to a friend; their name is the title on the sleeve
+   PICTURE: record sliding out of a gradient sleeve, shown live inside a phone frame
+   COLOUR and TYPE: near-black stage, coral and violet light, white type; Syne display, Inter text
+   LAYOUT: builder = form left, phone preview right; nomination page = one centred composition */
+:root{color-scheme:light dark;--bg:light-dark(#f5f3f8,#0e0c11);--panel:light-dark(#ffffff,#18151c);--ink:light-dark(#16131a,#f4f1f7);--mute:light-dark(#625b6b,#a9a1b3);--line:light-dark(#e3dee9,#2a2530);--coral:#ff5a45;--violet:#7c5cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Syne,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px Syne,sans-serif}
+.dot{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--coral),var(--violet),var(--coral));display:grid;place-items:center}
+.dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.navlink{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+.hero{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px) 8px}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:16ch}
+.hero p{color:var(--mute);font-size:17px;max-width:56ch;margin:12px 0 0}
+.sample{font-size:13px;color:var(--mute)}
+</style>
+
+<div id="builder">
+<nav class="nav">
+  <span class="logo"><span class="dot"></span>Song Nominations</span>
+  <a class="navlink" href="#example">See an example page</a>
+</nav>
+<header class="hero">
+  <h1>Dedicate a song to someone who deserves it</h1>
+  <p>Pick a friend, write them a message and share the song. They get their own personal page with your note and a link to listen.</p>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(30,10,60,.15)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+input,textarea{font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;width:100%;transition:border-color .15s}
+input:hover,textarea:hover{border-color:var(--mute)}
+textarea{min-height:104px;resize:vertical}
+.count{font-size:12px;color:var(--mute);justify-self:end;font-weight:400;margin-top:-2px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.btn{font:600 16px Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer;background:linear-gradient(135deg,var(--coral),#ff3d7f);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px -8px rgba(255,61,127,.6)}
+.btn.sec{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none;opacity:.9}
+.out{display:none;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}
+.out.on{display:grid}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap}
+.linkrow input{flex:1 1 220px;font-size:14px}
+.ghost{font:600 15px Inter,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:46px;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin:0}
+</style>
+
+<main class="wrap">
+  <div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label>Your name <input id="from" maxlength="40" value="Sam" autocomplete="off"></label>
+        <label>Who are you nominating? <input id="name" maxlength="40" value="Maya" required autocomplete="off"></label>
+      </div>
+      <label>Your message <span class="hint">Why does this song make you think of them?</span>
+        <textarea id="msg" maxlength="280">This one is for every late-night drive we took last summer. Windows down, volume up.</textarea>
+        <span class="count" id="count"></span></label>
+      <div class="row">
+        <label>Song title <input id="song" maxlength="60" value="Midnight Lines" autocomplete="off"></label>
+        <label>Streaming link <input id="url" type="url" inputmode="url" value="https://open.spotify.com/" autocomplete="off"></label>
+      </div>
+      <button type="submit" class="btn">Create their personal page</button>
+      <span class="sample">Filled in with sample content</span>
+    </form>
+    <div class="out" id="out" aria-live="polite">
+      <strong>Their personal link is ready</strong>
+      <div class="linkrow">
+        <input id="link" readonly aria-label="Generated link">
+        <button type="button" class="ghost" id="copy">Copy link</button>
+      </div>
+      <p class="note" id="copied">Send it by text, DM or email. It opens the page in the preview.</p>
+    </div>
+  </div>
+
+<style>
+.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/18.5;border-radius:44px;padding:12px;background:#08070a;box-shadow:0 30px 60px -20px rgba(20,5,40,.45),inset 0 0 0 2px #2b2730;position:sticky;top:20px}
+@media(max-width:860px){.phone{position:static}}
+.screen{height:100%;border-radius:34px;overflow:hidden;position:relative;container-type:inline-size}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:22px;border-radius:999px;background:#08070a;z-index:3}
+.screen .stage{min-height:100%;padding:56px 18px 24px}
+.cap{text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+  <div>
+    <div class="phone" aria-label="Live preview">
+      <div class="screen"><span class="notch"></span><div id="previewSlot"></div></div>
+    </div>
+    <p class="cap">Live preview of their page</p>
+  </div>
+</main>
+</div>
+
+<style>
+.stage{position:relative;color:#fff;background:#0e0c11;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 20%,rgba(255,90,69,.55),transparent 70%),radial-gradient(45% 40% at 75% 75%,rgba(124,92,255,.5),transparent 70%);filter:blur(10px);z-index:-1}
+.inner{display:grid;justify-items:center;text-align:center;gap:14px;width:min(520px,100%)}
+.art{position:relative;width:min(230px,62%);aspect-ratio:1;margin-bottom:8px}
+.sleeve{position:absolute;inset:0;border-radius:6px;background:linear-gradient(150deg,#ff5a45 0%,#ff3d7f 45%,#7c5cff 100%);box-shadow:0 20px 40px -12px rgba(0,0,0,.6);display:flex;align-items:flex-end;padding:12px;z-index:2}
+.sleeve span{font:800 clamp(14px,4cqi,20px)/1 Syne,sans-serif;text-align:left;word-break:break-word}
+.vinyl{position:absolute;top:4%;left:30%;width:92%;aspect-ratio:1;z-index:1;animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 12px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.eq i{width:3px;background:#ff5a45;border-radius:1px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.stage h2{font-size:clamp(34px,11cqi,56px);color:#fff}
+.quote{font-size:clamp(15px,4cqi,18px);color:#ebe6f1;margin:0;max-width:40ch}
+.by{font-size:14px;color:#bdb4c8;margin:0}
+.songname{font-weight:600;font-size:15px;margin:2px 0 4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.full{min-height:100vh;padding:48px max(5vw,16px);container-type:inline-size}
+.full .art{width:min(280px,64%)}
+</style>
+
+<div id="landing" hidden></div>
+
+<template id="cardTpl">
+  <div class="stage"><div class="inner">
+    <div class="art">
+      <svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><radialGradient id="vg" cx="40%" cy="35%"><stop offset="0" stop-color="#34303a"/><stop offset="1" stop-color="#070608"/></radialGradient></defs>
+        <circle cx="100" cy="100" r="99" fill="url(#vg)"/>
+        <g fill="none" stroke="#fff" stroke-opacity=".06"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="50"/></g>
+        <path d="M38 64A72 72 0 0 1 86 30" stroke="#fff" stroke-opacity=".2" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="32" fill="#ff5a45"/><circle cx="100" cy="100" r="4" fill="#0e0c11"/>
+      </svg>
+      <div class="sleeve"><span class="sl"></span></div>
+    </div>
+    <span class="chip"><span class="eq"><i></i><i></i><i></i></span>You've been nominated</span>
+    <h2 class="nm"></h2>
+    <p class="quote"></p>
+    <p class="by"></p>
+    <p class="songname"></p>
+    <div class="acts"><a class="btn listen" target="_blank" rel="noopener">Listen now</a></div>
+  </div></div>
+</template>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const tpl = $('cardTpl');
+const SAMPLE = { n: 'Maya', m: 'This one is for every late-night drive we took last summer. Windows down, volume up.', f: 'Sam', s: 'Midnight Lines', u: 'https://open.spotify.com/' };
+
+const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+const enc = o => { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ''; b.forEach(c => s += String.fromCharCode(c)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const dec = s => { s = s.replace(/-/g,'+').replace(/_/g,'/'); const bin = atob(s); return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)))); };
+
+function card(d, withBack){
+  const node = tpl.content.cloneNode(true);
+  const name = (d.n || 'Someone special').slice(0, 40);
+  node.querySelector('.sl').textContent = 'For ' + name;
+  node.querySelector('.nm').textContent = name;
+  node.querySelector('.quote').textContent = d.m ? '“' + d.m + '”' : '';
+  node.querySelector('.by').textContent = d.f ? 'From ' + d.f : '';
+  node.querySelector('.songname').textContent = d.s || '';
+  const a = node.querySelector('.listen'), u = safeUrl(d.u || '');
+  if (u) a.href = u; else a.remove();
+  if (withBack) {
+    const b = document.createElement('a');
+    b.className = 'btn sec'; b.href = location.pathname + location.search.replace(/[?&]d=[^&]*/, '').replace(/^&/, '?');
+    b.textContent = 'Nominate a friend';
+    b.addEventListener('click', e => { if (location.hash === '#example') { e.preventDefault(); history.replaceState(null, '', location.pathname); route(); } });
+    node.querySelector('.acts').append(b);
+  }
+  return node;
+}
+
+const data = () => ({ n: $('name').value.trim(), m: $('msg').value.trim(), f: $('from').value.trim(), s: $('song').value.trim(), u: $('url').value.trim() });
+function preview(){
+  $('previewSlot').replaceChildren(card(data(), false));
+  $('count').textContent = $('msg').value.length + ' / 280';
+}
+
+function showLanding(d){
+  $('builder').hidden = true;
+  const l = $('landing'); l.hidden = false;
+  const c = card(d, true); c.querySelector('.stage').classList.add('full');
+  l.replaceChildren(c);
+  document.title = (d.n ? d.n + ', you' : 'You') + "'ve been nominated";
+  scrollTo(0, 0);
+}
+function showBuilder(){
+  $('landing').hidden = true; $('builder').hidden = false;
+  document.title = 'Nomination link demo';
+  preview();
+}
+function route(){
+  const p = new URLSearchParams(location.search).get('d');
+  if (p) { let d = {}; try { d = dec(p); } catch { d = {}; } showLanding(d); }
+  else if (location.hash === '#example') showLanding(SAMPLE);
+  else showBuilder();
+}
+
+['from','name','msg','song','url'].forEach(id => $(id).addEventListener('input', preview));
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!$('name').value.trim()) { $('name').focus(); return; }
+  $('link').value = location.origin + location.pathname + '?d=' + enc(data());
+  $('out').classList.add('on');
+  $('copied').textContent = 'Send it by text, DM or email. It opens the page in the preview.';
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('link').value); $('copied').textContent = 'Copied. Paste it anywhere to share.'; }
+  catch { $('link').select(); $('copied').textContent = 'Select the link and copy it.'; }
+});
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
